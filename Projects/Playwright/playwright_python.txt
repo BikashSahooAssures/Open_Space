@@ -1,4 +1,20 @@
 Architecture
 -------------------------------
-Selenium - HTTPS
-Playwright - Web Socket
+Selenium - HTTPS - request-response cycle
+Playwright - Web Socket - Bi Directional
+
+
+Installation
+--------------------------------
+pip install pytest
+pip install pytest-playwright
+
+
+run command
+------------------------------------
+pytest .\Projects\Playwright\test_first.py
+
+To run a specific function
+--------------------------------------
+pytest .\Projects\Playwright\test_first.py::{function_name} -v -specific
+
