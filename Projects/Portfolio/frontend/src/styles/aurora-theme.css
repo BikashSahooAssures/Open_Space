@@ -1,0 +1,639 @@
+/*
+ * Emerald Executive theme
+ *
+ * This file contains presentation-only overrides. The portfolio components and
+ * content stay independent, so a future theme can replace this file cleanly.
+ */
+
+:root {
+  --bg: #071a14;
+  --surface: #0e271f;
+  --surface-raised: #16372c;
+  --text: #f4fbf7;
+  --muted: #afc7ba;
+  --dim: #789587;
+  --accent: #10b981;
+  --accent-alt: #34d399;
+  --accent-soft: #d6b968;
+  --accent-ink: #03130d;
+  --border: #245440;
+  --header: rgb(7 26 20 / 88%);
+  --error: #fda4af;
+  --glass: rgb(14 39 31 / 76%);
+  --glass-strong: rgb(13 43 33 / 92%);
+  --aurora-shadow: 0 24px 70px rgb(0 0 0 / 28%);
+  --aurora-line: linear-gradient(90deg, transparent, rgb(16 185 129 / 78%), rgb(52 211 153 / 65%), rgb(214 185 104 / 48%), transparent);
+  --radius: 16px;
+}
+
+html {
+  background-color: var(--bg);
+}
+
+[data-theme="light"] {
+  --bg: #f4f8f5;
+  --surface: #ffffff;
+  --surface-raised: #e8f2ec;
+  --text: #153026;
+  --muted: #526b60;
+  --dim: #6e887b;
+  --accent: #047857;
+  --accent-alt: #0f766e;
+  --accent-soft: #8a6a20;
+  --accent-ink: #ffffff;
+  --border: #cfe0d6;
+  --header: rgb(248 252 249 / 88%);
+  --error: #be123c;
+  --glass: rgb(255 255 255 / 80%);
+  --glass-strong: rgb(255 255 255 / 94%);
+  --aurora-shadow: 0 24px 70px rgb(38 86 65 / 14%);
+  --aurora-line: linear-gradient(90deg, transparent, rgb(4 120 87 / 58%), rgb(15 118 110 / 46%), rgb(138 106 32 / 35%), transparent);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  background:
+    radial-gradient(circle at 12% 6%, rgb(16 185 129 / 17%), transparent 27rem),
+    radial-gradient(circle at 88% 20%, rgb(52 211 153 / 11%), transparent 30rem),
+    radial-gradient(circle at 48% 62%, rgb(214 185 104 / 6%), transparent 36rem),
+    linear-gradient(180deg, #09231a, var(--bg));
+}
+
+[data-theme="light"] body {
+  background:
+    radial-gradient(circle at 10% 5%, rgb(16 185 129 / 14%), transparent 28rem),
+    radial-gradient(circle at 90% 22%, rgb(52 211 153 / 11%), transparent 31rem),
+    linear-gradient(180deg, #fbfdfb, var(--bg));
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .28;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 3%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 3%) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+
+[data-theme="light"] body::before {
+  opacity: .42;
+  background-image:
+    linear-gradient(rgb(45 91 68 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(45 91 68 / 5%) 1px, transparent 1px);
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+::selection {
+  background: var(--accent-alt);
+  color: #fff;
+}
+
+:focus-visible {
+  outline-color: var(--accent);
+  outline-offset: 5px;
+}
+
+.section {
+  position: relative;
+}
+
+.site-header {
+  top: 0;
+  width: 100%;
+  margin: 0;
+  border-top: 0;
+  border-right: 0;
+  border-left: 0;
+  border-radius: 0 0 18px 18px;
+  border-color: color-mix(in srgb, var(--border) 82%, var(--accent-alt));
+  background: var(--header);
+  backdrop-filter: blur(24px) saturate(145%);
+  box-shadow: 0 16px 50px rgb(0 0 0 / 22%), inset 0 1px 0 rgb(255 255 255 / 7%);
+}
+
+.site-header .nav-inner {
+  width: min(1160px, calc(100% - 96px));
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  right: 9%;
+  bottom: -1px;
+  left: 9%;
+  height: 1px;
+  background: var(--aurora-line);
+}
+
+.brand-mark {
+  border-color: color-mix(in srgb, var(--accent-alt) 45%, var(--border));
+  background: linear-gradient(145deg, rgb(16 185 129 / 16%), rgb(214 185 104 / 8%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 9%);
+}
+
+.brand-mark span,
+.brand-dot,
+.accent {
+  color: var(--accent);
+}
+
+.nav-links a,
+.icon-button,
+.button,
+.text-link {
+  transition: color .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+  text-shadow: 0 0 18px rgb(16 185 129 / 38%);
+}
+
+.nav-links .nav-contact {
+  color: var(--accent);
+}
+
+.icon-button {
+  border-color: color-mix(in srgb, var(--border) 78%, var(--accent-alt));
+  background: rgb(255 255 255 / 3%);
+}
+
+.icon-button:hover {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: rgb(16 185 129 / 10%);
+  box-shadow: 0 0 24px rgb(16 185 129 / 15%);
+}
+
+.hero {
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 1%;
+  left: -19%;
+  width: 460px;
+  height: 460px;
+  z-index: -1;
+  border-radius: 50%;
+  background: rgb(16 185 129 / 14%);
+  filter: blur(90px);
+}
+
+.hero-eyebrow {
+  color: var(--accent);
+  border-color: rgb(16 185 129 / 32%);
+  background: linear-gradient(90deg, rgb(16 185 129 / 11%), rgb(214 185 104 / 5%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 7%), 0 0 28px rgb(16 185 129 / 8%);
+}
+
+.hero h1 {
+  color: var(--text);
+  text-wrap: balance;
+  text-shadow: 0 8px 35px rgb(0 0 0 / 22%);
+}
+
+.hero h1 span {
+  color: transparent;
+  background: linear-gradient(100deg, var(--accent-alt), #5ee0a9 48%, var(--accent-soft) 92%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.hero h1 span::after {
+  height: 3px;
+  opacity: .78;
+  background: linear-gradient(90deg, var(--accent), var(--accent-alt), transparent);
+  box-shadow: 0 0 18px rgb(16 185 129 / 30%);
+}
+
+.button {
+  border-radius: 12px;
+}
+
+.primary {
+  color: #fff;
+  background: linear-gradient(110deg, #0f9f70, #10b981 52%, #34d399);
+  border-color: rgb(255 255 255 / 12%);
+  box-shadow: 0 12px 28px rgb(5 150 105 / 26%), inset 0 1px 0 rgb(255 255 255 / 22%);
+}
+
+.primary:hover {
+  background: linear-gradient(110deg, #17ae7c, #20c58e 52%, #49dca8);
+  box-shadow: 0 16px 35px rgb(5 150 105 / 32%), 0 0 24px rgb(52 211 153 / 14%);
+}
+
+.secondary {
+  border-color: color-mix(in srgb, var(--border) 78%, var(--accent-alt));
+  background: rgb(255 255 255 / 3%);
+  backdrop-filter: blur(12px);
+}
+
+.secondary:hover {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+  background: rgb(16 185 129 / 8%);
+}
+
+.hero-bottom {
+  position: relative;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--border) 85%, var(--accent-alt));
+  background: linear-gradient(120deg, var(--glass-strong), rgb(18 58 43 / 66%));
+  backdrop-filter: blur(22px) saturate(135%);
+  box-shadow: var(--aurora-shadow), inset 0 1px 0 rgb(255 255 255 / 7%);
+}
+
+.hero-bottom::before {
+  content: "";
+  position: absolute;
+  top: -90px;
+  right: 6%;
+  width: 220px;
+  height: 170px;
+  pointer-events: none;
+  border-radius: 50%;
+  background: rgb(214 185 104 / 11%);
+  filter: blur(48px);
+}
+
+[data-theme="light"] .hero-bottom {
+  background: linear-gradient(120deg, var(--glass-strong), rgb(234 245 238 / 84%));
+}
+
+.stat strong span {
+  color: var(--accent);
+  text-shadow: 0 0 20px rgb(16 185 129 / 28%);
+}
+
+.section-heading > .eyebrow,
+.experience-body > .eyebrow,
+.framework-detail > .eyebrow {
+  color: var(--accent);
+}
+
+.section-heading > .eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  margin-right: 10px;
+  vertical-align: middle;
+  background: linear-gradient(90deg, var(--accent-alt), var(--accent));
+  box-shadow: 0 0 10px rgb(16 185 129 / 26%);
+}
+
+.muted-heading {
+  color: color-mix(in srgb, var(--muted) 87%, var(--accent-soft));
+}
+
+.about-note {
+  border-image: linear-gradient(var(--accent-alt), var(--accent)) 1;
+  color: color-mix(in srgb, var(--accent) 82%, var(--text));
+  background: linear-gradient(90deg, rgb(16 185 129 / 7%), transparent);
+}
+
+.expertise-section,
+.work-section,
+.contact-section {
+  border-color: color-mix(in srgb, var(--border) 82%, var(--accent-alt));
+  background:
+    radial-gradient(circle at 82% 20%, rgb(16 185 129 / 9%), transparent 28rem),
+    linear-gradient(120deg, rgb(10 38 29 / 90%), rgb(6 25 19 / 80%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 3%), inset 0 -1px 0 rgb(255 255 255 / 2%);
+}
+
+[data-theme="light"] .expertise-section,
+[data-theme="light"] .work-section,
+[data-theme="light"] .contact-section {
+  background:
+    radial-gradient(circle at 82% 20%, rgb(16 185 129 / 10%), transparent 28rem),
+    linear-gradient(120deg, rgb(250 253 251 / 92%), rgb(234 244 238 / 78%));
+}
+
+.toolkit-capsules li {
+  border-color: color-mix(in srgb, var(--border) 86%, var(--accent-alt));
+  background: linear-gradient(135deg, rgb(255 255 255 / 5%), rgb(16 185 129 / 6%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%);
+  backdrop-filter: blur(10px);
+}
+
+[data-theme="light"] .toolkit-capsules li {
+  background: rgb(255 255 255 / 72%);
+}
+
+.toolkit-capsules li > span {
+  background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+  box-shadow: 0 0 9px rgb(16 185 129 / 40%);
+}
+
+.toolkit-capsules li:hover {
+  border-color: color-mix(in srgb, var(--accent) 52%, var(--accent-alt));
+  background: linear-gradient(135deg, rgb(16 185 129 / 11%), rgb(52 211 153 / 8%));
+  box-shadow: 0 8px 24px rgb(0 0 0 / 13%), 0 0 20px rgb(16 185 129 / 8%);
+}
+
+.experience-body {
+  border-left-color: color-mix(in srgb, var(--border) 75%, var(--accent-alt));
+}
+
+.experience-date .status-dot,
+.status-dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 5px rgb(16 185 129 / 10%), 0 0 15px rgb(16 185 129 / 38%);
+}
+
+.experience-points svg {
+  color: var(--accent);
+  filter: drop-shadow(0 0 6px rgb(16 185 129 / 25%));
+}
+
+.experience-details,
+.award {
+  border-color: color-mix(in srgb, var(--border) 85%, var(--accent-alt));
+}
+
+.award {
+  background: linear-gradient(130deg, var(--glass), rgb(214 185 104 / 9%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%);
+  backdrop-filter: blur(15px);
+}
+
+.project-card {
+  position: relative;
+  border-color: color-mix(in srgb, var(--border) 78%, var(--accent-alt));
+  background: linear-gradient(145deg, var(--glass-strong), rgb(6 27 20 / 88%));
+  border-radius: 18px;
+  box-shadow: 0 18px 45px rgb(0 0 0 / 18%), inset 0 1px 0 rgb(255 255 255 / 6%);
+  backdrop-filter: blur(18px);
+}
+
+[data-theme="light"] .project-card {
+  background: linear-gradient(145deg, rgb(255 255 255 / 94%), rgb(235 245 239 / 86%));
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 14% auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-alt), var(--accent), transparent);
+  opacity: .9;
+}
+
+.project-card:nth-child(2)::before {
+  background: linear-gradient(90deg, transparent, var(--accent), #60a5fa, var(--accent-alt), transparent);
+}
+
+.project-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--accent-alt));
+  box-shadow: 0 28px 60px rgb(0 0 0 / 25%), 0 0 32px rgb(16 185 129 / 9%);
+}
+
+.tags li {
+  border-color: color-mix(in srgb, var(--border) 82%, var(--accent-alt));
+  border-radius: 999px;
+  background: rgb(16 185 129 / 7%);
+}
+
+.project-fact h4 {
+  color: var(--accent);
+}
+
+.framework-shell,
+.framework-example,
+.contact-form {
+  border-color: color-mix(in srgb, var(--border) 78%, var(--accent-alt));
+  background: linear-gradient(140deg, var(--glass-strong), rgb(7 31 23 / 84%));
+  box-shadow: var(--aurora-shadow), inset 0 1px 0 rgb(255 255 255 / 7%);
+  backdrop-filter: blur(20px) saturate(135%);
+}
+
+[data-theme="light"] .framework-shell,
+[data-theme="light"] .framework-example,
+[data-theme="light"] .contact-form {
+  background: linear-gradient(140deg, rgb(255 255 255 / 92%), rgb(235 245 239 / 82%));
+}
+
+.framework-step {
+  border-color: color-mix(in srgb, var(--border) 82%, var(--accent-alt));
+  background: rgb(3 20 14 / 60%);
+}
+
+[data-theme="light"] .framework-step {
+  background: rgb(255 255 255 / 62%);
+}
+
+.framework-step:hover {
+  border-color: color-mix(in srgb, var(--accent-alt) 58%, var(--border));
+  background: rgb(16 185 129 / 8%);
+}
+
+.framework-step.selected {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 58%, var(--accent-alt));
+  background: linear-gradient(135deg, rgb(16 185 129 / 12%), rgb(52 211 153 / 8%));
+  box-shadow: 0 0 24px rgb(16 185 129 / 8%), inset 0 1px 0 rgb(255 255 255 / 7%);
+}
+
+.framework-tree {
+  border-color: color-mix(in srgb, var(--border) 76%, var(--accent-alt));
+  background: rgb(3 16 11 / 88%);
+  color: #6ee7b7;
+  box-shadow: inset 0 0 36px rgb(4 78 52 / 20%);
+}
+
+[data-theme="light"] .framework-tree {
+  background: #10251d;
+  color: #a7f3d0;
+}
+
+.education-section {
+  border-top-color: color-mix(in srgb, var(--border) 75%, var(--accent-alt));
+}
+
+.education-items article {
+  position: relative;
+}
+
+.education-items svg {
+  color: var(--accent);
+  filter: drop-shadow(0 0 8px rgb(16 185 129 / 22%));
+}
+
+.contact-form {
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-form::before {
+  content: "";
+  position: absolute;
+  top: -100px;
+  right: -80px;
+  width: 240px;
+  height: 220px;
+  pointer-events: none;
+  border-radius: 50%;
+  background: rgb(214 185 104 / 11%);
+  filter: blur(45px);
+}
+
+.contact-form > * {
+  position: relative;
+}
+
+input:not([type="checkbox"]),
+textarea {
+  border-color: color-mix(in srgb, var(--border) 86%, var(--accent-alt));
+  border-radius: 10px;
+  background: rgb(5 8 22 / 48%);
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+[data-theme="light"] input:not([type="checkbox"]),
+[data-theme="light"] textarea {
+  background: rgb(255 255 255 / 72%);
+}
+
+input:not([type="checkbox"]):focus,
+textarea:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--accent) 65%, var(--accent-alt));
+  background: color-mix(in srgb, var(--surface) 88%, var(--accent) 4%);
+  box-shadow: 0 0 0 3px rgb(16 185 129 / 10%), 0 0 22px rgb(16 185 129 / 8%);
+}
+
+.site-footer {
+  position: relative;
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--aurora-line);
+}
+
+/* The large hero diagram and logo gallery share the same luminous glass. */
+.quality-studio {
+  border-color: color-mix(in srgb, var(--border) 72%, var(--accent-alt));
+  background:
+    radial-gradient(circle at 50% 42%, rgb(52 211 153 / 13%), transparent 40%),
+    radial-gradient(circle at 85% 10%, rgb(16 185 129 / 17%), transparent 42%),
+    radial-gradient(circle at 12% 88%, rgb(214 185 104 / 7%), transparent 40%),
+    linear-gradient(145deg, var(--glass-strong), rgb(4 24 17 / 90%));
+  border-radius: 22px;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 32%), 0 0 50px rgb(91 74 210 / 8%), inset 0 1px 0 rgb(255 255 255 / 8%);
+  backdrop-filter: blur(22px) saturate(140%);
+}
+
+[data-theme="light"] .quality-studio {
+  background:
+    radial-gradient(circle at 50% 42%, rgb(52 211 153 / 14%), transparent 40%),
+    radial-gradient(circle at 85% 10%, rgb(16 185 129 / 14%), transparent 42%),
+    linear-gradient(145deg, rgb(255 255 255 / 92%), rgb(234 245 238 / 86%));
+}
+
+.quality-studio::after {
+  content: "";
+  position: absolute;
+  inset: 0 12% auto;
+  height: 1px;
+  background: var(--aurora-line);
+}
+
+.studio-ring {
+  border-color: rgb(52 211 153 / 20%);
+  box-shadow: 0 0 28px rgb(52 211 153 / 6%);
+}
+
+.studio-cross {
+  background: linear-gradient(90deg, transparent, rgb(214 185 104 / 18%), rgb(52 211 153 / 26%), transparent);
+}
+
+.studio-center {
+  border-color: rgb(52 211 153 / 38%);
+  background: linear-gradient(145deg, rgb(52 211 153 / 15%), rgb(16 185 129 / 14%), var(--surface));
+  box-shadow: 0 0 55px rgb(16 185 129 / 12%), inset 0 1px 0 rgb(255 255 255 / 10%);
+}
+
+.studio-tool {
+  border-color: color-mix(in srgb, var(--border) 82%, var(--accent-alt));
+  background: var(--glass-strong);
+  backdrop-filter: blur(13px);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 22%), inset 0 1px 0 rgb(255 255 255 / 6%);
+}
+
+.studio-tool:hover,
+.studio-tool:focus-visible {
+  box-shadow: 0 16px 34px rgb(0 0 0 / 28%), 0 0 25px color-mix(in srgb, var(--tool-color) 18%, transparent);
+}
+
+.tool-tile {
+  border-color: color-mix(in srgb, var(--border) 82%, var(--accent-alt));
+  border-radius: 16px;
+  background: linear-gradient(145deg, var(--glass), rgb(5 25 18 / 82%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 6%);
+  backdrop-filter: blur(14px);
+}
+
+[data-theme="light"] .tool-tile {
+  background: linear-gradient(145deg, rgb(255 255 255 / 86%), rgb(234 245 238 / 78%));
+}
+
+.tool-tile::before {
+  background:
+    radial-gradient(ellipse at 50% 8%, color-mix(in srgb, var(--tool-color) 16%, transparent), transparent 66%),
+    radial-gradient(circle at 100% 100%, rgb(214 185 104 / 8%), transparent 45%);
+}
+
+.tool-tile:hover,
+.tool-tile:focus-visible {
+  box-shadow: 0 18px 38px rgb(0 0 0 / 22%), 0 0 24px color-mix(in srgb, var(--tool-color) 10%, transparent);
+}
+
+@media (max-width: 640px) {
+  .site-header .nav-inner {
+    width: calc(100% - 40px);
+  }
+
+  .nav-links.is-open {
+    background: var(--glass-strong);
+    border-color: color-mix(in srgb, var(--border) 72%, var(--accent-alt));
+    backdrop-filter: blur(24px) saturate(145%);
+    box-shadow: 0 24px 55px rgb(0 0 0 / 32%);
+  }
+
+  .hero::before {
+    left: -65%;
+  }
+
+  .hero-bottom,
+  .framework-shell,
+  .framework-example,
+  .contact-form {
+    box-shadow: 0 18px 48px rgb(0 0 0 / 20%), inset 0 1px 0 rgb(255 255 255 / 6%);
+  }
+}
+
+@media (min-width: 1600px) {
+  .site-header .nav-inner {
+    width: min(1280px, calc(100% - 120px));
+  }
+}
+

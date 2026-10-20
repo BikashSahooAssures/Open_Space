@@ -1,0 +1,31 @@
+/* Layout for the unified toolkit, text case studies, and example framework. */
+.toolkit-capsules { display: flex; flex-wrap: wrap; gap: 12px; }
+.toolkit-capsules li { display: inline-flex; align-items: center; gap: 9px; padding: 10px 17px; border: 1px solid var(--border); border-radius: 999px; color: var(--text); background: var(--bg); font-size: 13px; line-height: 1.5; max-width: 100%; transition: background .2s, border-color .2s; }
+.toolkit-capsules li > span { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; opacity: .7; }
+.toolkit-capsules li:hover { background: var(--surface-raised); border-color: var(--accent); }
+.project-text-card { display: flex; border-top: 2px solid color-mix(in srgb, var(--accent) 60%, var(--border)); }
+.project-text-card .project-info { display: flex; flex-direction: column; width: 100%; }
+.project-text-card .project-dates { font-size: 11px; margin-top: 14px; color: var(--dim); }
+.project-facts { display: grid; gap: 23px; margin-top: 29px; padding-top: 25px; border-top: 1px solid var(--border); }
+.project-fact h4 { margin: 0 0 8px; font-size: 13px; color: var(--accent); font-weight: 550; }
+.project-fact p { color: var(--muted); font-size: 12px; line-height: 1.85; }
+.project-text-card .project-bottom { margin-top: auto; padding-top: 24px; }
+.project-text-card .project-facts { margin-bottom: 28px; }
+.project-kind { max-width: 140px; text-align: right; }
+.project-disclosure { font-size: 10px; color: var(--muted); margin-top: 22px; }
+.framework-example { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 28px; padding: 30px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.framework-example > div { min-width: 0; }
+.framework-example .eyebrow { font-size: 9px; color: var(--accent); margin-bottom: 17px; }
+.framework-example h3 { font-size: 27px; margin-bottom: 17px; }
+.framework-example p:not(.eyebrow), .framework-example li { font-size: 12px; color: var(--muted); }
+.framework-example ul { display: grid; gap: 14px; margin-top: 27px; }
+.framework-example li strong { color: var(--text); font-weight: 500; }
+.framework-tree { max-width: 100%; min-width: 0; overflow: auto; margin: 0; border: 1px solid var(--border); border-radius: 9px; padding: 23px; background: var(--bg); color: var(--accent); font: 11px/1.85 Consolas, monospace; tab-size: 4; }
+.contact-privacy-note { font-size: 11px; line-height: 1.7; color: var(--muted); margin-block: 18px; }
+.contact-privacy-note a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 700px) {
+  .framework-example { grid-template-columns: 1fr; gap: 25px; padding: 22px; }
+  .toolkit-capsules { gap: 9px; }
+  .toolkit-capsules li { font-size: 12px; padding: 8px 13px; }
+  .framework-tree { padding: 16px; font-size: 10px; }
+}

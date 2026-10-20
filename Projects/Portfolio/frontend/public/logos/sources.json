@@ -1,0 +1,87 @@
+[
+  {
+    "name": "python",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg",
+    "sha256": "71493b4a732f0532b3a03a7a95da3ee11a65766367c8303b901ffbe7bf91a3a2"
+  },
+  {
+    "name": "selenium",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/selenium/selenium-original.svg",
+    "sha256": "aa2338673c2880af0489b216512dc14a63a2b1dff4f65ebde0f4c3f61beda693"
+  },
+  {
+    "name": "playwright",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/playwright/playwright-original.svg",
+    "sha256": "c829ee41780a2c9748b9aeeeec530dc9ceeade68687e252ff7f044c16a8c384b"
+  },
+  {
+    "name": "postman",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/postman/postman-original.svg",
+    "sha256": "0b366c7a023328b0d95e8c90d9050519b8c31d206f8b34db17742488f72efccb"
+  },
+  {
+    "name": "vscode",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/vscode/vscode-original.svg",
+    "sha256": "503d580c442a7071aae180d9b4766e312e4600bf0e9d842b30f56d0e614eceb8"
+  },
+  {
+    "name": "github",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg",
+    "sha256": "45262793de6292206a895ed63593cdb1eaed82074173f7f4b5bdb3e427ca805a"
+  },
+  {
+    "name": "gitlab",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/gitlab/gitlab-original.svg",
+    "sha256": "d057a46d414f4edcb7edf96976ef7b91c2b347a990e99685e48d38de737967b0"
+  },
+  {
+    "name": "jenkins",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/jenkins/jenkins-original.svg",
+    "sha256": "917c7525a9d6c544f4b5d1d4318778e2dee5ef2d47be075ee494613cb10d2a4e"
+  },
+  {
+    "name": "pytest",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/pytest/pytest-original.svg",
+    "sha256": "e3073e7f520866f93a40e76b633efc29715539150423178cdb2e33f7077e4be1"
+  },
+  {
+    "name": "postgresql",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg",
+    "sha256": "f220a436258ed014c512ba4f9c0de6b9e5c2c4b55331a0a29f8c7a1a12c36443"
+  },
+  {
+    "name": "jira",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/jira/jira-original.svg",
+    "sha256": "e5010dd0056d130e32fa3d0dc589aa1288370b525b4123658ea6eb90f53ca1db"
+  },
+  {
+    "name": "jmeter",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/apachejmeter.svg",
+    "sha256": "fe08f8745af3bd4775d8084c1dc2abcd62af7fb2f9728129ec338d5b1f63a52d"
+  },
+  {
+    "name": "excel",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/11.15.0/icons/microsoftexcel.svg",
+    "sha256": "3392b76e2c1791f6622bc6a27bcf332ea6985cf263f8cb7153a37d43d74d2940"
+  },
+  {
+    "name": "zap",
+    "source": "https://raw.githubusercontent.com/zaproxy/zaproxy-website/main/site/layouts/partials/svg/download/watermark-logo.svg",
+    "sha256": "b61bd1cda556c547047145b4d399ba72bef11e91078af5a5805cd53ec16509e1"
+  },
+  {
+    "name": "chatgpt",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/openai.svg",
+    "sha256": "a595df6b423920c67a7f8f73c063e4bfb72d415948097b6cac063a2366bb5186"
+  },
+  {
+    "name": "codex",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/codex.svg",
+    "sha256": "d08b4e824cd6727e89617f59e4737273ff53e44c1da849d016dd64dfd08b33e1"
+  },
+  {
+    "name": "claudecode",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/claudecode-color.svg",
+    "sha256": "670b3d8d749d0815ad8f7e62a59d51cb5e2053cb19403f3541a8aed7036a877f"
+  }
+]
