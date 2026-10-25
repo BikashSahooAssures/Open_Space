@@ -1,0 +1,74 @@
+﻿[
+    {
+        "Paragraph":  17,
+        "FontName":  "",
+        "FontSize":  9999999,
+        "NumberPosition":  9.5,
+        "TextPosition":  19,
+        "TabPosition":  9999999,
+        "TrailingCharacter":  0,
+        "ParagraphLeftIndent":  19,
+        "ParagraphFirstLineIndent":  -9.5,
+        "ParagraphRightIndent":  0,
+        "Lines":  [
+                      {
+                          "Y":  323,
+                          "StartX":  45.5,
+                          "EndX":  559.5,
+                          "Text":  "Designed test cases (functional, regression, smoke, sanity, UI, integration) with emphasis on edge cases and identified critical bugs early — achieving "
+                      },
+                      {
+                          "Y":  334.5,
+                          "StartX":  36,
+                          "EndX":  307.5,
+                          "Text":  "95%+ requirement coverage and improving release quality across sprint cycles."
+                      }
+                  ]
+    },
+    {
+        "Paragraph":  19,
+        "FontName":  "",
+        "FontSize":  9999999,
+        "NumberPosition":  9.5,
+        "TextPosition":  19,
+        "TabPosition":  9999999,
+        "TrailingCharacter":  0,
+        "ParagraphLeftIndent":  19,
+        "ParagraphFirstLineIndent":  -9.5,
+        "ParagraphRightIndent":  0,
+        "Lines":  [
+                      {
+                          "Y":  371,
+                          "StartX":  45.5,
+                          "EndX":  547.5,
+                          "Text":  "Leveraged Generative AI for AI-assisted test case generation, reducing test case creation time by 60% while keeping coverage and review quality "
+                      },
+                      {
+                          "Y":  382.5,
+                          "StartX":  36,
+                          "EndX":  51,
+                          "Text":  "high."
+                      }
+                  ]
+    },
+    {
+        "Paragraph":  23,
+        "FontName":  "",
+        "FontSize":  9999999,
+        "NumberPosition":  9.5,
+        "TextPosition":  19,
+        "TabPosition":  9999999,
+        "TrailingCharacter":  0,
+        "ParagraphLeftIndent":  19,
+        "ParagraphFirstLineIndent":  -9.5,
+        "ParagraphRightIndent":  0,
+        "Lines":  [
+                      {
+                          "Y":  466.5,
+                          "StartX":  45.5,
+                          "EndX":  545.5,
+                          "Text":  "Performed PostgreSQL database validation using SQL queries to verify data integrity, backend consistency \u0026 UI accuracy across all test scenarios."
+                      }
+                  ]
+    }
+]

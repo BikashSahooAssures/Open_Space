@@ -1,0 +1,11 @@
+﻿{
+    "nameChanged":  true,
+    "safeText":  true,
+    "skillAdded":  true,
+    "jobAdded":  true,
+    "projectUpdated":  true,
+    "optionalRemoved":  true,
+    "pageBreakClass":  true,
+    "noOverlap":  true,
+    "noHorizontalOverflow":  true
+}

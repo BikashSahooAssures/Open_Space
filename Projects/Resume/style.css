@@ -1,0 +1,215 @@
+/* ===== Global Styles =====
+   Most values change the preview AND the Word export.
+   Use pt for text/spacing and in for paper dimensions/margins.
+   Word cannot read arbitrary CSS; script.js maps these named variables.
+   --line-height and browser letter spacing calibrate the browser preview;
+   Word uses its native single line spacing, as in the source document. */
+:root {
+    --font-family: "Calibri", "Carlito", Arial, sans-serif;
+    --font-size: 8.5pt;
+    --line-height: 1.21;
+    --text-color: #000000;
+    --muted-color: #555555;
+    --heading-color: #1a3a5c;
+    --border-color: #1a3a5c;
+    --link-color: #0563c1;
+    --award-color: #b8860b;
+    --page-width: 8.5in;
+    --page-height: 11in;
+    --page-margin-top: 0.5in;
+    --page-margin-right: 0.5in;
+    --page-margin-bottom: 0.5in;
+    --page-margin-left: 0.5in;
+    --name-size: 15pt;
+    --subtitle-size: 9pt;
+    --heading-size: 9.5pt;
+    --entry-title-size: 9.5pt;
+    --education-title-size: 9pt;
+    --tech-stack-size: 8pt;
+    --section-spacing: 6.5pt;
+    --heading-after: 3.25pt;
+    --border-width: 0.75pt;
+    --border-gap: 2pt;
+    --name-after: 2pt;
+    --subtitle-after: 2.25pt;
+    --contact-after: 5.5pt;
+    --summary-after: 2.5pt;
+    --skill-spacing: 1.75pt;
+    --company-before: 3pt;
+    --company-after: 1.5pt;
+    --overview-after: 2.1pt;
+    --bullet-spacing: 1.9pt;
+    --bullet-indent: 19pt;
+    --bullet-hanging: 9.5pt;
+    /* The original Word list markers inherit Times New Roman at 10pt. */
+    --bullet-font-family: "Times New Roman";
+    --bullet-font-size: 10pt;
+    --project-before: 3.25pt;
+    --project-after: 1.25pt;
+    --tech-stack-after: 1.9pt;
+    --project-description-after: 3.25pt;
+    --education-before: 2.5pt;
+}
+
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: #eceff2;
+    color: var(--text-color);
+    font-family: var(--font-family);
+}
+.toolbar {
+    width: min(100% - 2rem, var(--page-width));
+    margin: 1.25rem auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    font: 14px/1.4 Arial, sans-serif;
+}
+button {
+    border: 1px solid #1a3a5c;
+    border-radius: 4px;
+    padding: 0.7rem 1rem;
+    background: #1a3a5c;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+button + button { background: white; color: #1a3a5c; }
+button:hover { filter: brightness(1.12); }
+button:focus-visible { outline: 3px solid #b8860b; outline-offset: 3px; }
+button:disabled { opacity: 0.6; cursor: wait; }
+#status { flex-basis: 100%; margin: 0; color: #424b55; }
+noscript { display: block; padding: 1rem; }
+
+/* ===== Resume Page ===== */
+.resume-page {
+    width: var(--page-width);
+    min-height: var(--page-height);
+    margin: 0 auto 2rem;
+    padding: var(--page-margin-top) var(--page-margin-right)
+             var(--page-margin-bottom) var(--page-margin-left);
+    background: white;
+    box-shadow: 0 2px 14px #00000018;
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    font-kerning: none;
+    overflow-wrap: anywhere;
+}
+.resume-page p, .resume-page h1, .resume-page h2, .resume-page ul {
+    margin: 0;
+}
+.resume-page h2 {
+    font-size: var(--heading-size);
+    font-weight: 700;
+    color: var(--heading-color);
+    border-bottom: var(--border-width) solid var(--border-color);
+    padding-bottom: var(--border-gap);
+    margin-top: var(--section-spacing);
+    margin-bottom: var(--heading-after);
+    break-after: avoid;
+}
+.resume-page strong { font-weight: 700; }
+.resume-page a { color: var(--link-color); text-decoration: underline; }
+.resume-page a.contact-plain { color: var(--text-color); text-decoration: none; }
+.entry-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1em;
+    flex-wrap: wrap;
+    break-after: avoid;
+}
+.entry-title { font-size: var(--entry-title-size); }
+.entry-date, .entry-location { color: var(--muted-color); }
+.entry-date { margin-left: auto; }
+.entry-location { white-space: pre-wrap; }
+.page-break-before { break-before: page; }
+
+/* ===== Header and Contact Details ===== */
+.resume-header { text-align: center; }
+.resume-header h1 {
+    font-size: var(--name-size);
+    color: var(--heading-color);
+    font-weight: 700;
+    margin-bottom: var(--name-after);
+}
+.resume-header .job-title {
+    font-size: var(--subtitle-size);
+    color: var(--muted-color);
+    font-weight: 700;
+    white-space: pre-wrap;
+    margin-bottom: var(--subtitle-after);
+}
+.resume-header .contacts { margin-bottom: var(--contact-after); }
+.contact-separator { color: var(--muted-color); }
+
+/* ===== Professional Summary ===== */
+.summary-text { margin-bottom: var(--summary-after) !important; }
+
+/* ===== Work Experience ===== */
+.experience-heading { margin-top: var(--company-before); margin-bottom: var(--company-after) !important; }
+.experience-overview { margin-bottom: var(--overview-after) !important; }
+.experience-bullets { padding-left: var(--bullet-indent); list-style: none; }
+.experience-bullets li {
+    position: relative;
+    margin: var(--bullet-spacing) 0;
+    /* Tiny browser-only adjustment to match the original bullet line wraps. */
+    letter-spacing: 0.005pt;
+    break-inside: avoid;
+}
+.experience-bullets li::before {
+    content: "•";
+    display: inline-block;
+    width: var(--bullet-hanging);
+    margin-left: calc(-1 * var(--bullet-hanging));
+    font-family: var(--bullet-font-family);
+    font-size: var(--bullet-font-size);
+    line-height: normal;
+}
+
+/* ===== Technical Skills ===== */
+.skill-row { margin: var(--skill-spacing) 0 !important; }
+
+/* ===== Projects ===== */
+.project-entry { break-inside: avoid; }
+.project-heading { margin-top: var(--project-before); margin-bottom: var(--project-after) !important; }
+.tech-stack { font-size: var(--tech-stack-size); margin-bottom: var(--tech-stack-after) !important; }
+.tech-stack strong { color: var(--heading-color); }
+.project-description { margin-bottom: var(--project-description-after) !important; }
+
+/* ===== Education ===== */
+.education-entry { break-inside: avoid; }
+.education-heading { margin-top: var(--education-before); }
+.education-heading .entry-title { font-size: var(--education-title-size); }
+.institution { font-style: italic; color: var(--muted-color); }
+
+/* ===== Certifications ===== */
+.certification { margin: var(--skill-spacing) 0 !important; break-inside: avoid; }
+.award-star { color: var(--award-color); font-weight: 700; white-space: pre; }
+
+/* Keep a readable document on a narrow screen without changing the print layout. */
+@media screen and (max-width: 850px) {
+    .resume-page { width: calc(100% - 1rem); min-height: 0; padding: 1.5rem; }
+}
+
+/* ===== Print Styles =====
+   JavaScript sets @page from the same variables used for Word export.
+   This rule is also a fallback if scripting fails. */
+@page { size: letter portrait; margin: 0.5in; }
+@media print {
+    html, body { margin: 0; padding: 0; background: white; }
+    .toolbar, noscript { display: none !important; }
+    .resume-page {
+        width: auto;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .experience-entry { break-inside: avoid; }
+    p { orphans: 2; widows: 2; }
+}

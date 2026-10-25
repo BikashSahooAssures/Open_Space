@@ -136,5 +136,13 @@
 # else:
 #     print("Not anagram")
         
+        
+# Write a Python program to find the missing number from a list containing integers from 1 to n.
+
+# numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+# for num in range(len(numbers)+1):
+#     if num+1 not in numbers:
+#         print(f"{num+1} is missing in the list.")
 
     
