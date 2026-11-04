@@ -41,3 +41,10 @@ def test_example(page: Page) -> None:
     page.locator("li:nth-child(6) > .nav-link").click()
     page.get_by_role("button").nth(4).click()
     expect(page.get_by_role("alert", name="Successfully logged out.")).to_contain_text("Successfully logged out.")
+    
+
+def testautomationsite(page:Page):
+    
+    
+    
+    pass

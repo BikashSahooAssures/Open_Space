@@ -146,3 +146,78 @@
 #         print(f"{num+1} is missing in the list.")
 
     
+#REVERSE A STRING
+#given = "string"
+# def reverse_string(text:str)-> str:
+#     return text[::-1]
+# print(reverse_string("Merkur"))
+
+# def reverse_string(text:str)-> str:
+#     final_string = ""
+#     for char in text:
+#         final_string = char + final_string
+#     return final_string
+# print(reverse_string(given))
+# print(type(reverse_string(given)))
+
+
+#IS PALINDROME IS NOT
+given_text = 'racecar'
+# def is_palindrome(text:str)-> str:
+#     test = str(text).lower()
+#     return test == text[::-1]
+# print(is_palindrome(given_text))
+
+# def is_palindrome(text):
+
+
+
+
+
+
+
+#reverse order of words in sentense
+# sentense = "My name is bikash"
+
+# def reverse_order_of_words(text):
+#     words = text.split(" ")
+#     return " ".join(words[::-1])
+# print(reverse_order_of_words(sentense))
+
+
+#Check if Two Strings are Anagrams
+# first = "silent"
+# second = "listen"
+# def checok_anagram(word1, word2):
+#     first_char, second_char = {}, {}
+
+#     for char in first:
+#         first_char[char]= first_char.get(char, 0)+1
+#     for char in second:
+#         second_char[char]=second_char.get(char, 0)+1
+
+#     return first_char == second_char
+# print(checok_anagram(first, second))
+
+
+#Count Character Frequency & Find the First Non-Repeating Character
+
+# given = "successful"
+# def count_char_first_non_repeat_char(word:str):
+#     char_freq = {}
+
+#     for char in word:
+#         char_freq[char]= char_freq.get(char, 0)+1
+        
+#     for char in word:
+#         if char_freq[char]==1:
+#             return char, char_freq
+#     return None,char_freq
+# print(count_char_first_non_repeat_char(given))
+
+    
+
+    
+    
+    
+        
