@@ -1,0 +1,130 @@
+# Naukri Hand-Picked Jobs Application Automation Test Plan
+
+## Application Overview
+
+Plan for validating an automation workflow that reads the signed-in user's Naukri "Handpicked for you" jobs, evaluates each listing against explicit profile/preferences and application-state criteria, and prepares or submits only eligible applications. Use a dedicated test account and controlled listings, or dry-run mode; never submit applications to real employers during testing without the user's explicit review and approval. The portal could not be inspected because browser test setup failed, so confirm labels and current UI selectors against the live portal before implementation.
+
+## Test Scenarios
+
+### 1. Authentication and Handpicked Feed
+
+**Seed:** `Projects\Naukri_Automation\scripts\planning.py`
+
+#### 1.1. Load the Handpicked for You section from a fresh signed-in state
+
+**File:** `tests\naukri\handpicked-feed.spec.ts`
+
+**Steps:**
+  1. Start with a clean test profile/session and a dedicated test account. Sign in through the normal Naukri UI; do not bypass authentication or store credentials in source files.
+    - expect: The user reaches an authenticated page and the session is established through the supported login flow.
+  2. Open the jobs area and select the section labeled "Handpicked for you" (verify the exact current label in the portal).
+    - expect: The handpicked jobs section is opened and its loading state resolves.
+  3. Wait for the section to finish loading and collect the visible job cards and any pagination or load-more controls.
+    - expect: Each displayed card exposes enough information to identify the job and employer, plus its application action/state.
+    - expect: The automation records the result count and does not infer that a partially loaded feed is complete.
+  4. If the section is empty, record an empty-feed result without trying to apply or switching to an unrelated section.
+    - expect: The run reports zero jobs as a valid outcome; no application action is attempted.
+
+#### 1.2. Handle expired or rejected authentication without proceeding
+
+**File:** `tests\naukri\handpicked-feed.spec.ts`
+
+**Steps:**
+  1. Begin from a fresh session with an invalid or expired test authentication state and attempt to open the handpicked section.
+    - expect: The portal presents its normal sign-in or session-expired state.
+  2. Allow the workflow to detect the authentication state and stop before reading job data or activating any application control.
+    - expect: The run reports an authentication-required failure clearly and makes zero application submissions.
+
+### 2. Eligibility, Job Identity, and Duplicate Prevention
+
+**Seed:** `Projects\Naukri_Automation\scripts\planning.py`
+
+#### 2.1. Apply eligibility rules to every displayed handpicked job
+
+**File:** `tests\naukri\job-eligibility.spec.ts`
+
+**Steps:**
+  1. Start with a fresh test profile and a deterministic handpicked feed containing known eligible and ineligible listings. Configure eligibility from explicit user-approved criteria such as role, location, experience, salary, required skills, and work mode; missing criteria must not be silently guessed.
+    - expect: The run loads the complete fixture set and has a documented expected eligibility result for each listing.
+  2. Evaluate each displayed listing against every configured criterion and retain the reason for each eligible or ineligible decision.
+    - expect: Only listings satisfying all required criteria are marked eligible.
+    - expect: Ineligible listings include at least one concrete reason; ambiguous or incomplete listings are held for review rather than auto-applied.
+  3. Check the application state for each eligible listing before any application action.
+    - expect: Previously applied, saved/withdrawn where relevant, or otherwise completed listings are excluded from submission.
+    - expect: Each listing is keyed by a stable job identifier or verified job URL, not just its card position/title.
+  4. Compare the automation's result set with the fixture's expected eligible set.
+    - expect: The eligible set matches exactly and no duplicate job is counted twice.
+    - expect: Any mismatch fails the test and blocks submission.
+
+#### 2.2. Avoid duplicate and stale job applications
+
+**File:** `tests\naukri\job-eligibility.spec.ts`
+
+**Steps:**
+  1. Start with a fresh test account fixture where one handpicked listing is already applied to and another listing becomes unavailable between feed read and action.
+    - expect: The starting feed and application states match the fixture.
+  2. Run eligibility evaluation and re-check the selected job immediately before opening its application flow.
+    - expect: The already-applied listing is skipped.
+    - expect: The unavailable or changed listing is marked stale and excluded; the workflow refreshes or reports it instead of submitting.
+  3. Inspect the resulting action log.
+    - expect: No duplicate application is sent and every skip has a clear reason.
+
+### 3. Application Review, Submission, and Safety
+
+**Seed:** `Projects\Naukri_Automation\scripts\planning.py`
+
+#### 3.1. Complete a reviewed application for an eligible fixture job
+
+**File:** `tests\naukri\application-flow.spec.ts`
+
+**Steps:**
+  1. Start in a controlled test environment with one eligible, not-yet-applied fixture listing and a test resume/profile. Run in dry-run mode by default.
+    - expect: The workflow identifies exactly the intended job and confirms its eligibility and not-applied state.
+  2. Open the job's application flow and inspect any required fields, resume selection, screening questions, and employer/site destination.
+    - expect: Required fields are identified; the workflow does not invent answers or alter profile data without authorization.
+    - expect: A missing required answer, unsupported flow, external destination, or unexpected question stops the workflow and requests human review.
+  3. Present a complete application preview to the user. For a live application, require explicit approval for that specific job before activating the final submit/apply action; otherwise keep the run in dry-run mode.
+    - expect: Without approval, no final application is submitted.
+    - expect: With explicit test approval in the controlled fixture, only the approved target is submitted once.
+  4. Verify the resulting confirmation and record the job identifier, outcome, and timestamp without storing sensitive credentials or unnecessary personal data.
+    - expect: A confirmed test submission is recorded accurately; lack of confirmation is reported as uncertain and is not retried blindly.
+
+#### 3.2. Require review for incomplete, ambiguous, or external applications
+
+**File:** `tests\naukri\application-flow.spec.ts`
+
+**Steps:**
+  1. Start from a fresh controlled fixture with an eligible listing whose application flow includes an unanswered mandatory question, ambiguous eligibility detail, or an external redirect.
+    - expect: The fixture presents the configured review condition before final submission.
+  2. Advance only as far as necessary to identify the blocker; do not fabricate answers, upload unapproved documents, or submit.
+    - expect: The workflow stops at the blocker, explains it, and requests user review.
+    - expect: No application is submitted and no unapproved data is sent to an external site.
+
+#### 3.3. Prevent an unapproved batch from submitting multiple applications
+
+**File:** `tests\naukri\application-flow.spec.ts`
+
+**Steps:**
+  1. Start with a fresh fixture containing multiple eligible listings and no application approvals.
+    - expect: The eligible set is shown as a reviewable list with stable job identities.
+  2. Run the batch workflow without approving any individual listing or explicitly approving a defined batch preview.
+    - expect: The workflow may prepare previews but sends zero applications.
+  3. Approve only a subset of listings in the test fixture, then continue.
+    - expect: Only the explicitly approved subset is submitted, each at most once; all remaining listings stay unapplied and are reported as pending review.
+
+### 4. Resilience and Reporting
+
+**Seed:** `Projects\Naukri_Automation\scripts\planning.py`
+
+#### 4.1. Handle feed errors, throttling, and interrupted runs safely
+
+**File:** `tests\naukri\resilience-reporting.spec.ts`
+
+**Steps:**
+  1. Start from a fresh test state and simulate a feed load failure, rate-limit response, or transient network interruption using the test environment.
+    - expect: The error is surfaced clearly and the workflow uses only bounded, policy-compliant retries.
+  2. Interrupt a run after an application action has an unknown outcome, then restart using the same test data.
+    - expect: The workflow reconciles current application state before retrying and does not blindly submit a duplicate.
+  3. Review the run summary and logs.
+    - expect: The report distinguishes applied, skipped, pending review, failed, and outcome-unknown jobs.
+    - expect: Logs avoid passwords, session tokens, and unnecessary personal data.
